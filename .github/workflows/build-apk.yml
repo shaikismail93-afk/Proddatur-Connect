@@ -12,30 +12,36 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Install Flutter
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Flutter
         uses: subosito/flutter-action@v2
         with:
           channel: stable
 
       - name: Create Flutter project
-        run: flutter create --platforms=android proddatur_app
+        run: flutter create --platforms=android --project-name proddatur_connect .
 
-      - name: Copy app source
+      - name: Install app code
         run: |
-          unzip -o proddatur_connect_starter.zip -d starter
-          cp starter/proddatur_connect/lib/main.dart proddatur_app/lib/main.dart
+          mkdir -p lib
+          cp main.dart lib/main.dart
 
-      - name: Build Android APK
-        working-directory: proddatur_app
-        run: |
-          flutter pub get
-          flutter build apk --release
+      - name: Get packages
+        run: flutter pub get
 
-      - name: Save APK
+      - name: Build release APK
+        run: flutter build apk --release
+
+      - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: Proddatur-Connect-APK
-          path: proddatur_app/build/app/outputs/flutter-apk/app-release.apk
+          path: build/app/outputs/flutter-apk/app-release.apk
