@@ -1,11 +1,28 @@
-# Proddatur Connect — Flutter starter
+Proddatur Connect – Your Town, Your People
 
-A first Android-focused Flutter UI prototype for Proddatur Connect.
+Proddatur Connect is a community-based mobile application designed to bring the people of Proddatur together on one digital platform.
 
-## Run it
-1. Install Flutter SDK and Android Studio.
-2. In a terminal, create a Flutter project: `flutter create proddatur_connect`
-3. Replace `lib/main.dart` with this starter's `lib/main.dart`.
-4. Run `flutter run` with an Android emulator or phone connected.
+The app aims to connect local residents, job seekers, business owners, service providers, buyers, sellers, and community members. It provides a convenient way to discover local opportunities, share information, seek assistance, and support businesses within Proddatur.
 
-This prototype has a home screen, category tiles, navigation, and a placeholder Post flow. It does not yet have login, backend/database, real listings, chat, moderation or emergency-contact data. Those must be added and verified before launch.
+Key Features
+
+- Ask & Help: Ask questions, request assistance, and help other community members.
+- Marketplace: Buy, sell, rent, and exchange products within the local community.
+- Jobs: Discover local employment opportunities and connect with employers.
+- Businesses: Find and promote shops, companies, and local businesses.
+- Services: Discover electricians, plumbers, mechanics, technicians, and other service providers.
+- Community: Share local announcements, events, public notices, and community updates.
+- Explore: Search and discover useful information about Proddatur.
+- Messages: Connect and communicate with other users.
+- Profile: Create a personal profile and manage your community activities.
+- Emergency Contacts: Access important local emergency contact information.
+
+Our Mission
+
+Our mission is to make Proddatur more connected, informed, supportive, and digitally accessible.
+
+We want to create opportunities for local businesses, help job seekers find employment, encourage community support, and make everyday information easier to access.
+
+Proddatur Connect – Connecting People, Businesses and Opportunities.
+
+Built for Proddatur. Powered by its People.
