@@ -1,0 +1,41 @@
+
+name: Build Proddatur Connect APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+
+      - name: Create Flutter project
+        run: flutter create --platforms=android proddatur_app
+
+      - name: Copy app source
+        run: |
+          unzip -o proddatur_connect_starter.zip -d starter
+          cp starter/proddatur_connect/lib/main.dart proddatur_app/lib/main.dart
+
+      - name: Build Android APK
+        working-directory: proddatur_app
+        run: |
+          flutter pub get
+          flutter build apk --release
+
+      - name: Save APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Proddatur-Connect-APK
+          path: proddatur_app/build/app/outputs/flutter-apk/app-release.apk
