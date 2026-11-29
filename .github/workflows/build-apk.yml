@@ -29,15 +29,15 @@ jobs:
       - name: Create Flutter project
         run: flutter create --platforms=android --project-name proddatur_connect .
 
-      - name: Install app code
+      - name: Copy app code
         run: |
           mkdir -p lib
           cp main.dart lib/main.dart
 
-      - name: Get packages
+      - name: Get dependencies
         run: flutter pub get
 
-      - name: Build release APK
+      - name: Build APK
         run: flutter build apk --release
 
       - name: Upload APK
