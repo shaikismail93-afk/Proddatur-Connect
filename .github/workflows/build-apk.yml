@@ -1,5 +1,4 @@
-
-name: Build Proddatur Connect APK
+name: Build APK
 
 on:
   workflow_dispatch:
@@ -12,27 +11,15 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Setup Java
-        uses: actions/setup-java@v4
+      - uses: subosito/flutter-action@v2
         with:
-          distribution: temurin
-          java-version: '17'
-
-      - name: Setup Flutter
-        uses: subosito/flutter-action@v2
-        with:
+          flutter-version: '3.35.7'
           channel: stable
 
-      - name: Create Flutter project
-        run: flutter create --platforms=android --project-name proddatur_connect .
-
-      - name: Copy app code
-        run: |
-          mkdir -p lib
-          cp main.dart lib/main.dart
+      - name: Check Flutter
+        run: flutter doctor
 
       - name: Get dependencies
         run: flutter pub get
